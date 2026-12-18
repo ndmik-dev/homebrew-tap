@@ -1,10 +1,24 @@
 # ndmik-dev / tap
 
+Requires macOS 14+, Homebrew and Swift 6. Check your toolchain with `swift --version`.
+
+## Wend
+
+[Wend](https://github.com/ndmik-dev/wend) routes links to browser profiles and native apps.
+
+```sh
+brew install ndmik-dev/tap/wend
+wend-install
+wend init
+```
+
+Choose **Set as default browser** in the menu bar. To update, run `brew upgrade wend` and then `wend-install`. Before removing Wend, switch the default browser back, quit Wend and move Wend.app to the Trash. Then run `brew uninstall wend`. Your config stays on disk.
+
+## WaneBar
+
 [WaneBar](https://github.com/ndmik-dev/wanebar) shows AI coding limits in the macOS menu bar.
 
 ### Install
-
-Requires macOS 14+, Homebrew and Swift 6. Check your toolchain with `swift --version`.
 
 ```sh
 brew install ndmik-dev/tap/wanebar
