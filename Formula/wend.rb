@@ -1,8 +1,8 @@
 class Wend < Formula
   desc "Open links in the right browser profile from the macOS menu bar"
   homepage "https://ndmik.dev/apps/wend/"
-  url "https://github.com/ndmik-dev/wend/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "d98845af672dbfb72a673b3341041971162bcdd3828ab2be2c4e38ab45fd1ed0"
+  url "https://github.com/ndmik-dev/wend/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "2b1d591b420d4ddfe1ee65dbc11b0399c107104a18644da1aee99455f07c9345"
   license "MIT"
 
   depends_on macos: :sonoma
@@ -23,7 +23,7 @@ class Wend < Formula
     <<~EOS
       Run wend-install to copy Wend to /Applications and open it.
       Run it again after each upgrade. It restarts the installed app.
-      Run wend init once to create your config, then choose Set as default browser in Wend.
+      Choose your profiles in setup and set Wend as your default browser.
     EOS
   end
 

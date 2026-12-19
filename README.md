@@ -9,10 +9,9 @@ Requires macOS 14+, Homebrew and Swift 6. Check your toolchain with `swift --ver
 ```sh
 brew install ndmik-dev/tap/wend
 wend-install
-wend init
 ```
 
-Choose **Set as default browser** in the menu bar. To update, run `brew upgrade wend` and then `wend-install`. Before removing Wend, switch the default browser back, quit Wend and move Wend.app to the Trash. Then run `brew uninstall wend`. Your config stays on disk.
+Choose your profiles in setup and set Wend as your default browser. To update, run `brew upgrade wend` and then `wend-install`. Before removing Wend, switch the default browser back, quit Wend and move Wend.app to the Trash. Then run `brew uninstall wend`. Your config stays on disk.
 
 ## WaneBar
 
