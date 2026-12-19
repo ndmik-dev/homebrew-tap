@@ -13,6 +13,17 @@ wend-install
 
 Choose your profiles in setup and set Wend as your default browser. To update, run `brew upgrade wend` and then `wend-install`. Before removing Wend, switch the default browser back, quit Wend and move Wend.app to the Trash. Then run `brew uninstall wend`. Your config stays on disk.
 
+## Skywave
+
+[Skywave](https://github.com/ndmik-dev/skywave) plays independent radio in the macOS menu bar and keeps the last minute you heard.
+
+```sh
+brew install ndmik-dev/tap/skywave
+skywave-install
+```
+
+To update, run `brew upgrade skywave` and then `skywave-install`. To remove it, quit Skywave, move Skywave.app to the Trash and run `brew uninstall skywave`. Saved clips stay in `~/Music/Skywave`.
+
 ## WaneBar
 
 [WaneBar](https://github.com/ndmik-dev/wanebar) shows AI coding limits in the macOS menu bar.
