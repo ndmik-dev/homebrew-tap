@@ -1,0 +1,29 @@
+# Shared by the app repositories: a tag vX.Y.Z whose tests passed becomes a GitHub release.
+# The formula follows within the hour through bump.yml.
+name: release
+on:
+  workflow_call:
+    inputs:
+      name: { type: string, required: true }
+      formula: { type: string, required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ inputs.name }}
+      FORMULA: ${{ inputs.formula }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: app, fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with: { repository: ndmik-dev/homebrew-tap, path: tap }
+      - name: The tag is on main
+        run: git -C app merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - run: python3 tap/scripts/release-notes.py app "$FORMULA" "${GITHUB_REF_NAME#v}" > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --title "$NAME ${GITHUB_REF_NAME#v}" --notes-file notes.md

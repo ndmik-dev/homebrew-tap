@@ -1,0 +1,77 @@
+# Brings the formulas up to the latest releases of the apps, after building and testing each one with Homebrew.
+name: bump
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Build and test every formula, even without a new release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: bump
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      updates: ${{ steps.find.outputs.updates }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REBUILD: ${{ inputs.rebuild }}
+        run: |
+          updates='[]'
+          for file in Formula/*.rb; do
+            formula=$(basename "$file" .rb)
+            tag=$(gh api "repos/ndmik-dev/$formula/releases/latest" --jq .tag_name)
+            if [ "$REBUILD" = true ] || ! grep -qF "/tags/$tag.tar.gz\"" "$file"; then
+              updates=$(jq -c --arg f "$formula" --arg v "${tag#v}" '. + [{formula: $f, version: $v}]' <<< "$updates")
+            fi
+          done
+          echo "updates=$updates" | tee -a "$GITHUB_OUTPUT"
+
+  bump:
+    needs: find
+    if: needs.find.outputs.updates != '[]'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.updates) }}
+    env:
+      FORMULA: ${{ matrix.formula }}
+      VERSION: ${{ matrix.version }}
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: ./bump.sh "$FORMULA" "$VERSION"
+      - name: Build and test with Homebrew
+        run: |
+          tap="$(brew --repository)/Library/Taps/ndmik-dev/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$PWD" "$tap"
+          brew style "ndmik-dev/tap/$FORMULA"
+          brew audit --strict "ndmik-dev/tap/$FORMULA"
+          brew install --build-from-source "ndmik-dev/tap/$FORMULA"
+          brew test "ndmik-dev/tap/$FORMULA"
+      - name: Push the formula
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "update $FORMULA to $VERSION" "Formula/$FORMULA.rb"
+          git push origin HEAD:main
