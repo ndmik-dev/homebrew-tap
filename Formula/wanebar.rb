@@ -1,8 +1,8 @@
 class Wanebar < Formula
   desc "Track AI coding limits and reset times in the macOS menu bar"
   homepage "https://ndmik.dev/apps/wanebar/"
-  url "https://github.com/ndmik-dev/wanebar/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "48b4ccc3140abd31c85b835875942bff2b560b76dd1dc3113f215e849a483c9b"
+  url "https://github.com/ndmik-dev/wanebar/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "c5839c98c10974f515d3218740c6a9350bd6826440b6be249dcdffb400e7ac07"
   license "MIT"
 
   depends_on macos: :sonoma
