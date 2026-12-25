@@ -1,8 +1,8 @@
 class Wend < Formula
   desc "Open links in the right browser profile from the macOS menu bar"
   homepage "https://ndmik.dev/apps/wend/"
-  url "https://github.com/ndmik-dev/wend/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "ea6aedd209b870cc11c445031db103ce0c5859bb6e3910afe32a374f18eb5873"
+  url "https://github.com/ndmik-dev/wend/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "6eb51bd535b13db165cf9cd2a7bf490ceeedd1bf6191dd1d0f054f572f2fd7e4"
   license "MIT"
 
   depends_on macos: :sonoma
