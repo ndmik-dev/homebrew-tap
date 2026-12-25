@@ -1,8 +1,8 @@
 class Skywave < Formula
   desc "Play independent radio and keep the last minute from the macOS menu bar"
   homepage "https://ndmik.dev/apps/skywave/"
-  url "https://github.com/ndmik-dev/skywave/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "1ae3711fda72b2ff6bcadde5270c7d17767dc1a4381ef648c509b8b2df173dea"
+  url "https://github.com/ndmik-dev/skywave/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "56dbd0c022f8b4f95844065c3262efe326d45335f3a3ac7f892d12e8c6c2e149"
   license "MIT"
 
   depends_on macos: :sonoma
