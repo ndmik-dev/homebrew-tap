@@ -22,7 +22,7 @@ jobs:
     outputs:
       updates: ${{ steps.find.outputs.updates }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: find
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,7 +56,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: main }
       - run: ./bump.sh "$FORMULA" "$VERSION"
       - name: Build and test with Homebrew
@@ -64,9 +64,10 @@ jobs:
           tap="$(brew --repository)/Library/Taps/ndmik-dev/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           cp -R "$PWD" "$tap"
+          # The install comes first, as on a user's Mac: it also makes Homebrew trust the formula for the next commands.
+          brew install --build-from-source "ndmik-dev/tap/$FORMULA"
           brew style "ndmik-dev/tap/$FORMULA"
           brew audit --strict "ndmik-dev/tap/$FORMULA"
-          brew install --build-from-source "ndmik-dev/tap/$FORMULA"
           brew test "ndmik-dev/tap/$FORMULA"
       - name: Push the formula
         run: |

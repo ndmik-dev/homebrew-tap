@@ -19,9 +19,9 @@ jobs:
       NAME: ${{ inputs.name }}
       FORMULA: ${{ inputs.formula }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: app, fetch-depth: 0 }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: ndmik-dev/homebrew-tap, path: tap }
       - name: The tag is on main
         run: git -C app merge-base --is-ancestor "$GITHUB_SHA" origin/main
